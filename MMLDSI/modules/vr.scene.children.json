@@ -1,0 +1,31 @@
+{
+  "moduleId": "vr.scene.children",
+  "version": "1.0.0",
+  "provides": [
+    "ChildSceneObject"
+  ],
+  "requires": [
+    "vr.spatial.coordinates",
+    "vr.spatial.relativePositioning"
+  ],
+  "interfaces": {
+    "types": {
+      "ChildSceneObject": {
+        "objectId": "string",
+        "objectType": "string",
+        "assetName?": "string",
+        "group?": "string",
+        "rotation": "XYZ",
+        "dimensions": "Dimensions3D",
+        "relativePositioning": "RelativePositioning",
+        "offset?": "XYZ",
+        "children?": "ChildSceneObject[]",
+        "anchors?": "Record<string,XYZ>",
+        "specification": "string"
+      }
+    }
+  },
+  "validators": [
+    "required(ChildSceneObject.objectId, ChildSceneObject.objectType, ChildSceneObject.rotation, ChildSceneObject.dimensions, ChildSceneObject.relativePositioning, ChildSceneObject.specification)"
+  ]
+}

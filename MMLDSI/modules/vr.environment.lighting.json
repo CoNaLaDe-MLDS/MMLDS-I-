@@ -1,0 +1,25 @@
+{
+  "moduleId": "vr.environment.lighting",
+  "version": "1.0.0",
+  "provides": [
+    "LightSource"
+  ],
+  "requires": [
+    "vr.environment.core"
+  ],
+  "interfaces": {
+    "types": {
+      "LightSource": {
+        "lightType": "enum[ambient|directional|point|spot]",
+        "intensity?": "number",
+        "color?": "hexColor",
+        "range?": "number",
+        "spotAngle?": "number"
+      }
+    }
+  },
+  "validators": [
+    "required(LightSource.lightType)",
+    "hex(LightSource.color)"
+  ]
+}

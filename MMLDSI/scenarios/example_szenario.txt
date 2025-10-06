@@ -1,0 +1,1 @@
+Szenario: Erzeuge einen modernen Klassenraum für 20 Lernende mit 10 Doppeltischen, je einem Stuhl pro Platz, einem Lehrerpult vorne, einem Projektor an der Decke und einer Tafel an der Frontwand. Beleuchtung: eine Kombination aus Ambient- und Spot-Licht (Frontbereich). Hintergrund: neutral.

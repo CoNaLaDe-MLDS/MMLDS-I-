@@ -1,0 +1,18 @@
+{
+  "moduleId": "vr.spatial.coordinates",
+  "version": "1.0.0",
+  "provides": [
+    "XYZ"
+  ],
+  "requires": [],
+  "interfaces": {
+    "types": {
+      "XYZ": {
+        "x": "number",
+        "y": "number",
+        "z": "number"
+      }
+    }
+  },
+  "validators": []
+}

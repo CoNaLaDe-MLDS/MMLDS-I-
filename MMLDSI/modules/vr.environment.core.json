@@ -1,0 +1,28 @@
+{
+  "moduleId": "vr.environment.core",
+  "version": "2.0.0",
+  "provides": [
+    "Environment",
+    "Dimensions3D"
+  ],
+  "requires": [],
+  "interfaces": {
+    "types": {
+      "Environment": {
+        "type": "enum[indoor|outdoor|custom]",
+        "dimensions": "Dimensions3D",
+        "lighting?": "LightSource[]",
+        "background?": "string"
+      },
+      "Dimensions3D": {
+        "width": "number",
+        "height": "number",
+        "depth": "number"
+      }
+    }
+  },
+  "validators": [
+    "enum(Environment.type,[indoor,outdoor,custom])",
+    "dimsPositive(Environment.dimensions)"
+  ]
+}

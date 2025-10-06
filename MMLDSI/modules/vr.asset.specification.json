@@ -1,0 +1,20 @@
+{
+  "moduleId": "vr.asset.specification",
+  "version": "1.0.0",
+  "provides": [
+    "SpecRules"
+  ],
+  "requires": [],
+  "rules": {
+    "specText": [
+      "Für jedes objectType wird eine konsistente, wiederverwendbare visuelle Beschreibung erzeugt.",
+      "Die Beschreibung enthält Material/Proportionen/Form/Detailgrad/Stilhinweise.",
+      "Keine Koordinaten, Abstände oder Relationen im Text.",
+      "Gleiche Typen → identische Spezifikationstemplates."
+    ]
+  },
+  "validators": [
+    "noCoordsInSpec(TopLevelSceneObject.specification)",
+    "perTypeConsistency(TopLevelSceneObject[].objectType, specification)"
+  ]
+}

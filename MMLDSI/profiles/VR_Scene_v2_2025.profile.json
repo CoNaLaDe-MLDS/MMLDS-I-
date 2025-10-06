@@ -1,0 +1,22 @@
+{
+  "profileId": "VR_Scene_v2_2025",
+  "modules": [
+    "vr.scene.core.json",
+    "vr.environment.core.json",
+    "vr.environment.lighting.json",
+    "vr.spatial.coordinates.json",
+    "vr.spatial.relativePositioning.json",
+    "vr.scene.children.json",
+    "vr.scene.grouping.json",
+    "vr.asset.specification.json",
+    "vr.converter.core.json",
+    "vr.validation.syntax.json",
+    "vr.validation.semantic.json",
+    "vr.platform.unity.2022LTS.json"
+  ],
+  "guards": [
+    "UNITY_2022_LTS"
+  ],
+  "order_policy": "base_types_first",
+  "conflict_policy": "refine > extend > base"
+}

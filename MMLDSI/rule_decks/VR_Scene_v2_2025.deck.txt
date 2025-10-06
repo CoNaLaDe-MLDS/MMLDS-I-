@@ -1,0 +1,91 @@
+# RULE DECK for profile: VR_Scene_v2_2025
+# order_policy: base_types_first | conflict_policy: refine > extend > base
+# active guards: UNITY_2022_LTS
+
+MODULE vr.environment.core@2.0.0
+  TYPES:
+    - Environment: {'type': 'enum[indoor|outdoor|custom]', 'dimensions': 'Dimensions3D', 'lighting?': 'LightSource[]', 'background?': 'string'}
+    - Dimensions3D: {'width': 'number', 'height': 'number', 'depth': 'number'}
+  VALIDATORS:
+    - enum(Environment.type,[indoor,outdoor,custom])
+    - dimsPositive(Environment.dimensions)
+
+MODULE vr.spatial.coordinates@1.0.0
+  TYPES:
+    - XYZ: {'x': 'number', 'y': 'number', 'z': 'number'}
+  VALIDATORS:
+
+MODULE vr.asset.specification@1.0.0
+  RULES:
+    - specText:
+        • Für jedes objectType wird eine konsistente, wiederverwendbare visuelle Beschreibung erzeugt.
+        • Die Beschreibung enthält Material/Proportionen/Form/Detailgrad/Stilhinweise.
+        • Keine Koordinaten, Abstände oder Relationen im Text.
+        • Gleiche Typen → identische Spezifikationstemplates.
+  VALIDATORS:
+    - noCoordsInSpec(TopLevelSceneObject.specification)
+    - perTypeConsistency(TopLevelSceneObject[].objectType, specification)
+
+MODULE vr.validation.syntax@1.0.0
+  VALIDATORS:
+    - requiredFields()
+    - typeChecks()
+    - uniqueIds()
+    - enumChecks()
+
+MODULE vr.platform.unity@2022LTS
+  GUARDS:
+    - when(UNITY_2022_LTS).enable(vr.environment.lighting)
+
+MODULE vr.environment.lighting@1.0.0
+  TYPES:
+    - LightSource: {'lightType': 'enum[ambient|directional|point|spot]', 'intensity?': 'number', 'color?': 'hexColor', 'range?': 'number', 'spotAngle?': 'number'}
+  VALIDATORS:
+    - required(LightSource.lightType)
+    - hex(LightSource.color)
+
+MODULE vr.spatial.relativePositioning@1.0.0
+  TYPES:
+    - RelativePositioning: {'referenceObject': 'string', 'relation': 'enum[in_front_of_positive_z|behind_negative_z|left_of_negative_x|right_of_positive_x|on_top_of|below|next_to|over]', 'distance?': 'number', 'offset?': 'XYZ'}
+  VALIDATORS:
+    - refExists(RelativePositioning.referenceObject)
+    - relationAllowed(RelativePositioning.relation)
+
+MODULE vr.scene.children@1.0.0
+  TYPES:
+    - ChildSceneObject: {'objectId': 'string', 'objectType': 'string', 'assetName?': 'string', 'group?': 'string', 'rotation': 'XYZ', 'dimensions': 'Dimensions3D', 'relativePositioning': 'RelativePositioning', 'offset?': 'XYZ', 'children?': 'ChildSceneObject[]', 'anchors?': 'Record<string,XYZ>', 'specification': 'string'}
+  VALIDATORS:
+    - required(ChildSceneObject.objectId, ChildSceneObject.objectType, ChildSceneObject.rotation, ChildSceneObject.dimensions, ChildSceneObject.relativePositioning, ChildSceneObject.specification)
+
+MODULE vr.scene.core@2.0.0
+  TYPES:
+    - Scene: {'sceneName': 'string', 'environment': 'Environment', 'objectGroups?': 'ObjectGroups', 'objects': 'TopLevelSceneObject[]'}
+    - TopLevelSceneObject: {'objectId': 'string', 'objectType': 'string', 'assetName?': 'string', 'position': 'XYZ', 'rotation': 'XYZ', 'dimensions': 'Dimensions3D', 'group?': 'string', 'relativePositioning?': 'RelativePositioning', 'offset?': 'XYZ', 'children?': 'ChildSceneObject[]', 'anchors?': 'Record<string,XYZ>', 'specification': 'string'}
+  VALIDATORS:
+    - required(Scene.sceneName, Scene.environment, Scene.objects)
+    - unique(Scene.objects[].objectId)
+    - dimsPositive(Scene.objects[].dimensions)
+
+MODULE vr.scene.grouping@1.0.0
+  TYPES:
+    - ObjectGroups: Record<groupName,{color:hexColor}>
+  VALIDATORS:
+    - hex(Scene.objectGroups.*.color)
+    - groupReferenced(Scene.objects[].group, Scene.objectGroups)
+
+MODULE vr.converter.core@1.0.0
+  RULES:
+    - Alle Elemente/Attribute des Eingabe-JSON bleiben erhalten; numerische Werte/IDs unverändert.
+    - Erzeuge objectGroups, wenn sinnvoll, und weise 'group' zu.
+    - Validiere gegen das Schema (nur zulässige Struktur).
+    - Gib ausschließlich das gefüllte JSON im Zielschema zurück.
+  VALIDATORS:
+    - jsonOnlyOutput()
+    - schemaConformance()
+    - valuesPreserved()
+
+MODULE vr.validation.semantic@1.0.0
+  VALIDATORS:
+    - refExistsForAll(RelativePositioning.referenceObject)
+    - noZeroOrNegativeDimensions()
+    - groupConsistency(Scene.objects[].group, Scene.objectGroups)

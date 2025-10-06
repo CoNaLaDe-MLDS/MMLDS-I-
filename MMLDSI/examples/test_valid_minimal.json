@@ -1,0 +1,90 @@
+{
+  "scene": {
+    "sceneName": "Minimal Classroom",
+    "environment": {
+      "type": "indoor",
+      "dimensions": {
+        "width": 10.0,
+        "height": 3.0,
+        "depth": 15.0
+      },
+      "background": "neutral_gray"
+    },
+    "objectGroups": {
+      "furniture": {
+        "color": "#AAAAAA"
+      },
+      "devices": {
+        "color": "#CCCCCC"
+      }
+    },
+    "objects": [
+      {
+        "objectId": "teacherDesk",
+        "objectType": "desk",
+        "assetName": "desk_default",
+        "position": {
+          "x": 0,
+          "y": 0.5,
+          "z": -6
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "dimensions": {
+          "width": 2.0,
+          "height": 1.0,
+          "depth": 1.0
+        },
+        "group": "furniture",
+        "specification": "Rechteckiger Schreibtisch mit glatter, matt lackierter Oberfläche; robuste Tischplatte, gerade Kanten, stabile Vierkantbeine aus beschichtetem Metall. Dezente Kabeldurchführung in der hinteren rechten Ecke; neutraler Holzton, leicht entsättigt; unaufdringliches, professionelles Erscheinungsbild ohne sichtbare Schrauben."
+      },
+      {
+        "objectId": "projector",
+        "objectType": "projector",
+        "assetName": "projector_ceiling",
+        "position": {
+          "x": 0,
+          "y": 2.8,
+          "z": -4
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "dimensions": {
+          "width": 0.4,
+          "height": 0.2,
+          "depth": 0.3
+        },
+        "group": "devices",
+        "specification": "Kompakter Deckenprojektor mit rechteckigem Gehäuse; Lüftungsschlitze seitlich; dezente Status-LED vorn; matte Kunststoffoberfläche in hellem Grau; fein perforierte Lautsprecheröffnung."
+      },
+      {
+        "objectId": "frontBoard",
+        "objectType": "board",
+        "assetName": "board_wall",
+        "position": {
+          "x": 0,
+          "y": 1.2,
+          "z": -7.2
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "dimensions": {
+          "width": 3.0,
+          "height": 1.2,
+          "depth": 0.05
+        },
+        "group": "devices",
+        "specification": "Große Tafel mit glatter, tiefgrüner Schreibfläche und schmalem Metallrahmen; integrierte Kreideablage entlang der Unterkante; leicht reflektierende Oberfläche."
+      }
+    ]
+  }
+}

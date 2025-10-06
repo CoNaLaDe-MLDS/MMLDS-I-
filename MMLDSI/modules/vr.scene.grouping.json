@@ -1,0 +1,19 @@
+{
+  "moduleId": "vr.scene.grouping",
+  "version": "1.0.0",
+  "provides": [
+    "ObjectGroups"
+  ],
+  "requires": [
+    "vr.scene.core"
+  ],
+  "interfaces": {
+    "types": {
+      "ObjectGroups": "Record<groupName,{color:hexColor}>"
+    }
+  },
+  "validators": [
+    "hex(Scene.objectGroups.*.color)",
+    "groupReferenced(Scene.objects[].group, Scene.objectGroups)"
+  ]
+}

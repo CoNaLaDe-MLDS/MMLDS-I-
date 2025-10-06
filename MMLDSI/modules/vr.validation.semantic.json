@@ -1,0 +1,16 @@
+{
+  "moduleId": "vr.validation.semantic",
+  "version": "1.0.0",
+  "provides": [
+    "SemanticChecks"
+  ],
+  "requires": [
+    "vr.spatial.relativePositioning",
+    "vr.scene.grouping"
+  ],
+  "validators": [
+    "refExistsForAll(RelativePositioning.referenceObject)",
+    "noZeroOrNegativeDimensions()",
+    "groupConsistency(Scene.objects[].group, Scene.objectGroups)"
+  ]
+}

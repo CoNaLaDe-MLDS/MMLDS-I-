@@ -1,0 +1,23 @@
+{
+  "moduleId": "vr.converter.core",
+  "version": "1.0.0",
+  "provides": [
+    "ConversionRules"
+  ],
+  "requires": [
+    "vr.scene.core",
+    "vr.scene.grouping",
+    "vr.asset.specification"
+  ],
+  "rules": [
+    "Alle Elemente/Attribute des Eingabe-JSON bleiben erhalten; numerische Werte/IDs unverändert.",
+    "Erzeuge objectGroups, wenn sinnvoll, und weise 'group' zu.",
+    "Validiere gegen das Schema (nur zulässige Struktur).",
+    "Gib ausschließlich das gefüllte JSON im Zielschema zurück."
+  ],
+  "validators": [
+    "jsonOnlyOutput()",
+    "schemaConformance()",
+    "valuesPreserved()"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "moduleId": "vr.platform.unity",
+  "version": "2022LTS",
+  "provides": [
+    "UNITY_2022_LTS"
+  ],
+  "requires": [],
+  "guards": [
+    "when(UNITY_2022_LTS).enable(vr.environment.lighting)"
+  ]
+}

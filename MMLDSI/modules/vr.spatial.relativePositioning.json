@@ -1,0 +1,24 @@
+{
+  "moduleId": "vr.spatial.relativePositioning",
+  "version": "1.0.0",
+  "provides": [
+    "RelativePositioning"
+  ],
+  "requires": [
+    "vr.spatial.coordinates"
+  ],
+  "interfaces": {
+    "types": {
+      "RelativePositioning": {
+        "referenceObject": "string",
+        "relation": "enum[in_front_of_positive_z|behind_negative_z|left_of_negative_x|right_of_positive_x|on_top_of|below|next_to|over]",
+        "distance?": "number",
+        "offset?": "XYZ"
+      }
+    }
+  },
+  "validators": [
+    "refExists(RelativePositioning.referenceObject)",
+    "relationAllowed(RelativePositioning.relation)"
+  ]
+}

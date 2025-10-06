@@ -1,0 +1,14 @@
+{
+  "moduleId": "vr.validation.syntax",
+  "version": "1.0.0",
+  "provides": [
+    "SyntaxChecks"
+  ],
+  "requires": [],
+  "validators": [
+    "requiredFields()",
+    "typeChecks()",
+    "uniqueIds()",
+    "enumChecks()"
+  ]
+}
